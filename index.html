@@ -30,8 +30,8 @@ $('qrImage').addEventListener('load',()=>{$('status').textContent='QR code ready
 $('downloadQR').addEventListener('click',async()=>{const url=qrURL;if(!url)return;try{const r=await fetch(url);if(!r.ok)throw Error();const blob=await r.blob();const object=URL.createObjectURL(blob);const a=document.createElement('a');a.href=object;a.download='taptada-gift-qr.png';a.click();setTimeout(()=>URL.revokeObjectURL(object),1000)}catch{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open QR image to save it';$('status').replaceChildren(a)}});
 
 // Replace these two placeholders with the project URL and publishable key from Supabase.
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_KEY = 'YOUR-PUBLISHABLE-KEY';
+const SUPABASE_URL = 'https://cnsujnhtdisriqxodyob.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_T7ErKNDVFsJAOeQaACWa3g_0c0Mq0GP';
 const smartParams = new URLSearchParams(location.search);
 let activeCode = '', activeId = '';
 async function rpc(name,args){
